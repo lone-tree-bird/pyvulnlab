@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}PyVulnLab{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>【父模板顶栏】PyVulnLab 靶场</h1>
+        <nav>
+    <a href="{{ url_for('posts.index') }}">首页</a>
+    <a href="{{ url_for('posts.search') }}">搜索</a>
+
+
+    {% if session.get('user_id') %}
+        <a href="{{ url_for('upload.upload') }}">上传文件</a>
+        <a href="{{ url_for('posts.new_post') }}">发布文章</a>
+        {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin.admin_users') }}">用户管理</a>
+            <a href="{{ url_for('admin.admin_debug') }}">调试信息</a>
+        {% endif %}
+        <span>你好，{{ session.username }}</span>
+        <a href="{{ url_for('auth.profile') }}">个人中心</a>
+        <a href="{{ url_for('auth.logout') }}">退出</a>
+    {% else %}
+        <a href="{{ url_for('auth.login') }}">登录</a>
+        <a href="{{ url_for('auth.register') }}">注册</a>
+    {% endif %}
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}
+        <!-- 子模板会填充这里 -->
+        {% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <p>【父模板页脚】© 2026 实训项目</p>
+    </footer>
+</body>
+</html>

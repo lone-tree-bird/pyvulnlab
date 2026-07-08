@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}调试信息{% endblock %}
+
+{% block content %}
+    <h1>🔧 管理后台 - 系统调试信息</h1>
+
+    {% for key, value in debug_info.items() %}
+        <h3>{{ key }}</h3>
+        <pre style="background: #f4f4f4; padding: 10px; overflow: auto;">{{ value }}</pre>
+    {% endfor %}
+
+    <p><a href="{{ url_for('posts.index') }}">← 返回首页</a></p>
+{% endblock %}

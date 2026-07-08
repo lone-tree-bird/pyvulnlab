@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}个人中心{% endblock %}
+
+{% block content %}
+    <h1>个人中心</h1>
+
+    {% if user %}
+        <table border="1" cellpadding="8" style="border-collapse: collapse;">
+            <tr>
+                <td><strong>用户 ID</strong></td>
+                <td>{{ user.id }}</td>
+            </tr>
+            <tr>
+                <td><strong>用户名</strong></td>
+                <td>{{ user.username }}</td>
+            </tr>
+            <tr>
+                <td><strong>角色</strong></td>
+                <td>{{ user.role }}</td>
+            </tr>
+            <tr>
+                <td><strong>注册时间</strong></td>
+                <td>{{ user.created_at }}</td>
+            </tr>
+        </table>
+    {% else %}
+        <p>用户信息不存在</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('posts.index') }}">← 返回首页</a></p>
+{% endblock %}

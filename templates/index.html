@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}首页{% endblock %}
+
+{% block content %}
+    <h1>文章列表</h1>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{{ url_for('posts.detail', post_id=post.id) }}">
+                    <strong>{{ post.title }}</strong>
+                </a>
+                <p>{{ post.content }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

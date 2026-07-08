@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}发布新文章{% endblock %}
+
+{% block content %}
+    <h1>发布新文章</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <div>
+            <label>标题：</label>
+            <input name="title" type="text" size="50" placeholder="请输入标题" required>
+        </div>
+        <div>
+            <label>正文：</label>
+            <textarea name="content" rows="10" cols="50" placeholder="请输入内容" required></textarea>
+        </div>
+        <button type="submit">发布</button>
+    </form>
+
+    <p><a href="{{ url_for('posts.index') }}">← 返回首页</a></p>
+{% endblock %}

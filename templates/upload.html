@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}文件上传{% endblock %}
+
+{% block content %}
+    <h1>文件上传</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <div>
+            <label>选择文件：</label>
+            <input name="file" type="file" accept="image/*" required>
+        </div>
+        <button type="submit">上传</button>
+    </form>
+
+    <hr>
+
+    <h2>已上传文件（{{ files|length }} 个）</h2>
+    {% if files %}
+        <ul>
+            {% for file in files %}
+                <li>
+                    <a href="{{ file.url }}" target="_blank">{{ file.name }}</a>
+                    （{{ (file.size / 1024)|round(1) }} KB）
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>还没有上传任何文件</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('posts.index') }}">← 返回首页</a></p>
+{% endblock %}
